@@ -1,0 +1,3 @@
+# Home Assistant with its test helpers, and the linter.
+pytest-homeassistant-custom-component==0.13.316
+ruff==0.17.6

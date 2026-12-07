@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pair with DomusVox",
+        "description": "In DomusVox, open the Workbench, then Tablets, then Share with the smart home, and choose Show code.",
+        "data": {
+          "url": "Address of DomusVox",
+          "code": "Code",
+          "home": "Home"
+        },
+        "data_description": {
+          "url": "For example http://192.168.1.20:8080, the address you open DomusVox with.",
+          "code": "The code DomusVox shows, for example ABCD-EFGH. It works once.",
+          "home": "Only if DomusVox keeps several homes: the id of the one to show. Empty: the only one."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pair DomusVox again",
+        "description": "DomusVox no longer knows this Home Assistant, perhaps it was removed in the Workbench. Show a new code there and enter it here.",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "DomusVox does not answer at this address.",
+      "invalid_code": "This code is wrong or was used already. Show a new one in DomusVox.",
+      "no_such_home": "DomusVox has several homes, or none with this id. Enter the id of one."
+    },
+    "abort": {
+      "already_configured": "This home of DomusVox is already set up.",
+      "reauth_successful": "Paired again."
+    }
+  }
+}

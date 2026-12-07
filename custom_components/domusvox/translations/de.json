@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit DomusVox koppeln",
+        "description": "Öffne in DomusVox die Werkbank, dann Tablets, dann „An die Hausautomation weitergeben“, und wähle „Code anzeigen“.",
+        "data": {
+          "url": "Adresse von DomusVox",
+          "code": "Code",
+          "home": "Zuhause"
+        },
+        "data_description": {
+          "url": "Zum Beispiel http://192.168.1.20:8080, die Adresse, mit der du DomusVox öffnest.",
+          "code": "Der Code, den DomusVox zeigt, zum Beispiel ABCD-EFGH. Er gilt einmal.",
+          "home": "Nur wenn DomusVox mehrere Zuhause hat: die Kennung des gewünschten. Leer: das einzige."
+        }
+      },
+      "reauth_confirm": {
+        "title": "DomusVox neu koppeln",
+        "description": "DomusVox kennt dieses Home Assistant nicht mehr, vielleicht wurde es in der Werkbank entfernt. Lass dir dort einen neuen Code anzeigen und gib ihn hier ein.",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "DomusVox antwortet unter dieser Adresse nicht.",
+      "invalid_code": "Der Code stimmt nicht oder wurde schon benutzt. Lass dir in DomusVox einen neuen anzeigen.",
+      "no_such_home": "DomusVox hat mehrere Zuhause oder keins mit dieser Kennung. Gib die Kennung eines Zuhauses ein."
+    },
+    "abort": {
+      "already_configured": "Dieses Zuhause von DomusVox ist schon eingerichtet.",
+      "reauth_successful": "Neu gekoppelt."
+    }
+  }
+}

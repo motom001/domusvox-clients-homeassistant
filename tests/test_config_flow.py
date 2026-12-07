@@ -16,7 +16,7 @@ from .fixtures import ENTRIES
 URL = "http://domusvox.local:4173"
 
 
-def serve(aioclient_mock: AiohttpClientMocker, pair_status: int = 200) -> None:
+def serve(aioclient_mock: AiohttpClientMocker, pair_status: int = 201) -> None:
     aioclient_mock.post(f"{URL}/api/pair/hub", status=pair_status, json={"tablet": {"id": "t1"}, "key": "dvx_new"})
     aioclient_mock.get(f"{URL}/api/export", json={"home": "demo", "entries": ENTRIES})
 

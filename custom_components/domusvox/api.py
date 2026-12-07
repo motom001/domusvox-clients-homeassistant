@@ -63,7 +63,7 @@ class DomusVoxApi:
             async with self._session.post(f"{self.url}/api/pair/hub", json=body, timeout=TIMEOUT) as res:
                 if res.status in (400, 403, 404, 409, 410):
                     raise InvalidCode
-                if res.status != 200:
+                if res.status not in (200, 201):
                     raise CannotConnect(f"HTTP {res.status}")
                 data = await res.json()
         except (TimeoutError, aiohttp.ClientError, json.JSONDecodeError) as err:

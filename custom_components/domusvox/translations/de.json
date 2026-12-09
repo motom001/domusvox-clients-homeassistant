@@ -1,0 +1,177 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit DomusVox koppeln",
+        "description": "Öffne in DomusVox die Werkbank → Tablets → An die Hausautomation weitergeben, gib einen Namen ein (zum Beispiel „Home Assistant“) und wähle Code anzeigen. Der Code gilt einmal; Home Assistant bekommt einen eigenen Schlüssel.",
+        "data": {
+          "url": "Adresse",
+          "code": "Kopplungscode",
+          "home": "Haus-ID"
+        },
+        "data_description": {
+          "url": "Die Adresse von DomusVox, zum Beispiel {example_url}",
+          "code": "Der Code aus der Werkbank, zum Beispiel ABCD-EFGH",
+          "home": "Nur bei mehreren Häusern auf dem Server: die ID des Hauses, das angezeigt werden soll. Sonst leer lassen."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut mit DomusVox koppeln",
+        "description": "DomusVox unter {url} kennt dieses Home Assistant nicht mehr, zum Beispiel weil der Hub in der Werkbank entfernt wurde. Lass dir dort einen neuen Code anzeigen und gib ihn hier ein.",
+        "data": {
+          "code": "Kopplungscode"
+        },
+        "data_description": {
+          "code": "Der Code aus der Werkbank, zum Beispiel ABCD-EFGH"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "DomusVox ist unter dieser Adresse nicht erreichbar.",
+      "invalid_code": "Der Code ist falsch, schon benutzt oder abgelaufen. Lass dir in der Werkbank einen neuen anzeigen."
+    },
+    "abort": {
+      "already_configured": "Dieses DomusVox-Haus ist schon eingerichtet.",
+      "reauth_successful": "Erneut gekoppelt."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "something_open": {
+        "name": "Etwas offen"
+      },
+      "airing_advised": {
+        "name": "Lüften empfohlen"
+      },
+      "online": {
+        "name": "Online"
+      },
+      "cable_too_thin": {
+        "name": "{circuit} Leitung zu dünn"
+      }
+    },
+    "button": {
+      "reload": {
+        "name": "Neu laden"
+      },
+      "back_to_start": {
+        "name": "Zurück zum Start"
+      },
+      "wake": {
+        "name": "Aufwecken"
+      }
+    },
+    "select": {
+      "start_view": {
+        "name": "Startansicht",
+        "state": {
+          "plan": "Grundriss",
+          "3d": "3D",
+          "list": "Liste"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "In Ordnung",
+          "attention": "Achtung"
+        }
+      },
+      "open_windows": {
+        "name": "Offene Fenster"
+      },
+      "tilted_windows": {
+        "name": "Gekippte Fenster"
+      },
+      "open_doors": {
+        "name": "Offene Türen"
+      },
+      "open_gates": {
+        "name": "Offene Tore"
+      },
+      "lights_on": {
+        "name": "Lichter an"
+      },
+      "unavailable": {
+        "name": "Nicht erreichbare Geräte"
+      },
+      "maintenance_due": {
+        "name": "Fällige Wartungen"
+      },
+      "rooms_to_air": {
+        "name": "Zu lüftende Räume"
+      },
+      "mould_risk_rooms": {
+        "name": "Räume mit Schimmelrisiko"
+      },
+      "next_maintenance": {
+        "name": "Nächste Wartung"
+      },
+      "room_open": {
+        "name": "Offen"
+      },
+      "room_lights_on": {
+        "name": "Lichter an"
+      },
+      "airing": {
+        "name": "Lüften",
+        "state": {
+          "none": "Nicht nötig",
+          "air_now": "Jetzt lüften",
+          "fan_running": "Lüfter läuft",
+          "fan_helping": "Lüfter hilft"
+        }
+      },
+      "mould": {
+        "name": "Schimmelrisiko",
+        "state": {
+          "none": "Keins",
+          "watch": "Beobachten",
+          "risk": "Risiko"
+        }
+      },
+      "voltage_drop": {
+        "name": "{circuit} Spannungsfall"
+      },
+      "cable_loss": {
+        "name": "{circuit} Leitungsverlust"
+      },
+      "battery": {
+        "name": "Akku"
+      }
+    },
+    "todo": {
+      "maintenance": {
+        "name": "Hauswartung"
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden_switch": {
+      "message": "DomusVox erlaubt das für Home Assistant nicht. Kopple es in der Werkbank mit der Rolle „Schalten“."
+    },
+    "forbidden_setup": {
+      "message": "DomusVox erlaubt das für Home Assistant nicht. Kopple es in der Werkbank mit der Rolle „Einrichten“."
+    },
+    "tablet_offline": {
+      "message": "Das Tablet ist offline."
+    },
+    "not_found": {
+      "message": "DomusVox kennt diesen Eintrag nicht (mehr)."
+    },
+    "action_failed": {
+      "message": "DomusVox hat die Anfrage nicht angenommen."
+    },
+    "auth_failed": {
+      "message": "DomusVox kennt dieses Home Assistant nicht mehr. Kopple es mit einem neuen Code erneut."
+    },
+    "cannot_connect": {
+      "message": "DomusVox ist nicht erreichbar."
+    },
+    "only_mark_done": {
+      "message": "Wartungen werden in DomusVox gepflegt. Hier lassen sie sich nur als erledigt abhaken."
+    }
+  }
+}

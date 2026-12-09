@@ -1,0 +1,41 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "airing_advised": { "default": "mdi:window-open-variant" },
+      "cable_too_thin": { "default": "mdi:cable-data" }
+    },
+    "button": {
+      "reload": { "default": "mdi:reload" },
+      "back_to_start": { "default": "mdi:home-import-outline" },
+      "wake": { "default": "mdi:monitor-shimmer" }
+    },
+    "select": {
+      "start_view": { "default": "mdi:tablet-dashboard" }
+    },
+    "sensor": {
+      "status": {
+        "default": "mdi:home-alert",
+        "state": { "ok": "mdi:home-heart" }
+      },
+      "open_windows": { "default": "mdi:window-open" },
+      "tilted_windows": { "default": "mdi:window-open-variant" },
+      "open_doors": { "default": "mdi:door-open" },
+      "open_gates": { "default": "mdi:gate-open" },
+      "lights_on": { "default": "mdi:lightbulb-on" },
+      "room_lights_on": { "default": "mdi:lightbulb-on" },
+      "room_open": { "default": "mdi:window-open" },
+      "unavailable": { "default": "mdi:lan-disconnect" },
+      "maintenance_due": { "default": "mdi:wrench-clock" },
+      "next_maintenance": { "default": "mdi:calendar-clock" },
+      "rooms_to_air": { "default": "mdi:weather-windy" },
+      "mould_risk_rooms": { "default": "mdi:water-alert" },
+      "airing": { "default": "mdi:weather-windy" },
+      "mould": { "default": "mdi:water-alert" },
+      "voltage_drop": { "default": "mdi:flash-alert" },
+      "cable_loss": { "default": "mdi:fire-alert" }
+    },
+    "todo": {
+      "maintenance": { "default": "mdi:wrench-clock" }
+    }
+  }
+}

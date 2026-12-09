@@ -1,0 +1,177 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pair with DomusVox",
+        "description": "In DomusVox, open the Workbench → Tablets → Share with the smart home, enter a name (for example \"Home Assistant\") and choose Show code. The code works once; Home Assistant gets its own key.",
+        "data": {
+          "url": "Address",
+          "code": "Pairing code",
+          "home": "Home id"
+        },
+        "data_description": {
+          "url": "DomusVox's address, for example {example_url}",
+          "code": "The code shown in the Workbench, for example ABCD-EFGH",
+          "home": "Only with several homes on the server: the id of the home to show. Leave empty otherwise."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pair with DomusVox again",
+        "description": "DomusVox at {url} no longer knows this Home Assistant, for example because the hub was removed in the Workbench. Show a new code there and enter it here.",
+        "data": {
+          "code": "Pairing code"
+        },
+        "data_description": {
+          "code": "The code shown in the Workbench, for example ABCD-EFGH"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach DomusVox at this address.",
+      "invalid_code": "The code is wrong, already used or expired. Show a new one in the Workbench."
+    },
+    "abort": {
+      "already_configured": "This DomusVox home is already set up.",
+      "reauth_successful": "Paired again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "something_open": {
+        "name": "Something open"
+      },
+      "airing_advised": {
+        "name": "Airing advised"
+      },
+      "online": {
+        "name": "Online"
+      },
+      "cable_too_thin": {
+        "name": "{circuit} cable too thin"
+      }
+    },
+    "button": {
+      "reload": {
+        "name": "Reload"
+      },
+      "back_to_start": {
+        "name": "Back to start"
+      },
+      "wake": {
+        "name": "Wake"
+      }
+    },
+    "select": {
+      "start_view": {
+        "name": "Start view",
+        "state": {
+          "plan": "Floor plan",
+          "3d": "3D",
+          "list": "List"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "attention": "Attention"
+        }
+      },
+      "open_windows": {
+        "name": "Open windows"
+      },
+      "tilted_windows": {
+        "name": "Tilted windows"
+      },
+      "open_doors": {
+        "name": "Open doors"
+      },
+      "open_gates": {
+        "name": "Open gates"
+      },
+      "lights_on": {
+        "name": "Lights on"
+      },
+      "unavailable": {
+        "name": "Unreachable devices"
+      },
+      "maintenance_due": {
+        "name": "Maintenance due"
+      },
+      "rooms_to_air": {
+        "name": "Rooms to air"
+      },
+      "mould_risk_rooms": {
+        "name": "Rooms at risk of mould"
+      },
+      "next_maintenance": {
+        "name": "Next maintenance"
+      },
+      "room_open": {
+        "name": "Open"
+      },
+      "room_lights_on": {
+        "name": "Lights on"
+      },
+      "airing": {
+        "name": "Airing",
+        "state": {
+          "none": "Not needed",
+          "air_now": "Air now",
+          "fan_running": "Fan running",
+          "fan_helping": "Fan helping"
+        }
+      },
+      "mould": {
+        "name": "Mould risk",
+        "state": {
+          "none": "None",
+          "watch": "Watch",
+          "risk": "Risk"
+        }
+      },
+      "voltage_drop": {
+        "name": "{circuit} voltage drop"
+      },
+      "cable_loss": {
+        "name": "{circuit} cable loss"
+      },
+      "battery": {
+        "name": "Battery"
+      }
+    },
+    "todo": {
+      "maintenance": {
+        "name": "House maintenance"
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden_switch": {
+      "message": "DomusVox does not allow this for Home Assistant. Pair it in the Workbench with the role \"Switch\"."
+    },
+    "forbidden_setup": {
+      "message": "DomusVox does not allow this for Home Assistant. Pair it in the Workbench with the role \"Set up\"."
+    },
+    "tablet_offline": {
+      "message": "The tablet is offline."
+    },
+    "not_found": {
+      "message": "DomusVox does not know this entry (any more)."
+    },
+    "action_failed": {
+      "message": "DomusVox did not accept the request."
+    },
+    "auth_failed": {
+      "message": "DomusVox no longer knows this Home Assistant. Pair it again with a new code."
+    },
+    "cannot_connect": {
+      "message": "Cannot reach DomusVox."
+    },
+    "only_mark_done": {
+      "message": "Maintenance entries are kept in DomusVox. Here they can only be ticked off as done."
+    }
+  }
+}

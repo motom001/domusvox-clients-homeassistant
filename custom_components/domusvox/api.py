@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import codecs
 from collections.abc import AsyncIterator
+from dataclasses import dataclass
 import json
 from typing import Any
+from urllib.parse import quote
 
 import aiohttp
 
@@ -54,7 +56,8 @@ async def pair(session: aiohttp.ClientSession, url: str, code: str, home: str | 
         ) as res:
             if res.status in PAIR_REFUSED:
                 raise InvalidCode
-            if res.status != 200:
+            # DomusVox answers 201 Created; 200 is taken as well.
+            if res.status not in (200, 201):
                 raise CannotConnect(f"HTTP {res.status}")
             data = await res.json(content_type=None)
     except (aiohttp.ClientError, TimeoutError, ValueError) as err:
@@ -63,6 +66,85 @@ async def pair(session: aiohttp.ClientSession, url: str, code: str, home: str | 
     if not isinstance(key, str) or not key:
         raise CannotConnect("No key in the answer")
     return key
+
+
+class NoRequest(DomusVoxError):
+    """DomusVox cannot let a hub in without a code yet (before #749)."""
+
+
+class Busy(DomusVoxError):
+    """Too many hubs wait in DomusVox's Workbench already."""
+
+
+@dataclass(frozen=True)
+class PairingRequest:
+    """A request to be let in, waiting in DomusVox's Workbench."""
+
+    id: str
+    token: str
+
+
+@dataclass(frozen=True)
+class PairingAnswer:
+    """What became of a request: pending, approved (with key and home), denied or expired."""
+
+    state: str
+    key: str | None = None
+    home: str | None = None
+
+
+async def request_pairing(session: aiohttp.ClientSession, url: str, name: str) -> PairingRequest:
+    """Ask DomusVox to let this hub in, without a code; someone answers in the Workbench."""
+    try:
+        async with session.post(
+            f"{url}/api/pair/hub/request",
+            json={"name": name},
+            timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
+        ) as res:
+            if res.status in (404, 405):
+                raise NoRequest
+            if res.status == 429:
+                raise Busy
+            if res.status not in (200, 201, 202):
+                raise CannotConnect(f"HTTP {res.status}")
+            data = await res.json(content_type=None)
+    except (aiohttp.ClientError, TimeoutError, ValueError) as err:
+        raise CannotConnect(str(err)) from err
+    if not isinstance(data, dict):
+        raise CannotConnect("No request in the answer")
+    request_id, token = data.get("id"), data.get("token")
+    if not isinstance(request_id, str) or not isinstance(token, str):
+        raise CannotConnect("No request in the answer")
+    return PairingRequest(request_id, token)
+
+
+async def pairing_state(
+    session: aiohttp.ClientSession, url: str, request: PairingRequest
+) -> PairingAnswer:
+    """Ask once what became of a request; the key comes once."""
+    try:
+        async with session.post(
+            f"{url}/api/pair/hub/request/{quote(request.id, safe='')}",
+            json={"token": request.token},
+            timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
+        ) as res:
+            if res.status == 202:
+                return PairingAnswer("pending")
+            if res.status == 403:
+                return PairingAnswer("denied")
+            if res.status in (404, 410):
+                return PairingAnswer("expired")
+            if res.status not in (200, 201):
+                raise CannotConnect(f"HTTP {res.status}")
+            data = await res.json(content_type=None)
+    except (aiohttp.ClientError, TimeoutError, ValueError) as err:
+        raise CannotConnect(str(err)) from err
+    key = data.get("key") if isinstance(data, dict) else None
+    if not isinstance(key, str) or not key:
+        raise CannotConnect("No key in the answer")
+    tablet = data.get("tablet")
+    home = tablet.get("home") if isinstance(tablet, dict) else None
+    return PairingAnswer("approved", key, home if isinstance(home, str) else None)
 
 
 class DomusVoxApi:

@@ -1,9 +1,10 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "title": "Mit DomusVox koppeln",
-        "description": "Öffne in DomusVox die Werkbank → Tablets → An die Hausautomation weitergeben, gib einen Namen ein (zum Beispiel „Home Assistant“) und wähle Code anzeigen. Der Code gilt einmal; Home Assistant bekommt einen eigenen Schlüssel.",
+        "description": "Gib die Adresse von DomusVox ein. Lass den Code leer und lass Home Assistant in DomusVox ein (Werkbank → Tablets → An die Hausautomation weitergeben → Wartet auf Verbindung), oder gib einen Code aus „Code anzeigen“ ein.",
         "data": {
           "url": "Adresse",
           "code": "Kopplungscode",
@@ -11,28 +12,39 @@
         },
         "data_description": {
           "url": "Die Adresse von DomusVox, zum Beispiel {example_url}",
-          "code": "Der Code aus der Werkbank, zum Beispiel ABCD-EFGH",
+          "code": "Optional: der Code aus der Werkbank, zum Beispiel ABCD-EFGH. Leer lassen, um dich stattdessen in DomusVox einlassen zu lassen.",
           "home": "Nur bei mehreren Häusern auf dem Server: die ID des Hauses, das angezeigt werden soll. Sonst leer lassen."
         }
       },
       "reauth_confirm": {
         "title": "Erneut mit DomusVox koppeln",
-        "description": "DomusVox unter {url} kennt dieses Home Assistant nicht mehr, zum Beispiel weil der Hub in der Werkbank entfernt wurde. Lass dir dort einen neuen Code anzeigen und gib ihn hier ein.",
+        "description": "DomusVox unter {url} kennt dieses Home Assistant nicht mehr, zum Beispiel weil die Zentrale in der Werkbank entfernt wurde. Lass den Code leer und lass Home Assistant in DomusVox wieder ein, oder gib einen neuen Code aus der Werkbank ein.",
         "data": {
           "code": "Kopplungscode"
         },
         "data_description": {
-          "code": "Der Code aus der Werkbank, zum Beispiel ABCD-EFGH"
+          "code": "Optional: der Code aus der Werkbank, zum Beispiel ABCD-EFGH. Leer lassen, um dich stattdessen in DomusVox einlassen zu lassen."
         }
+      },
+      "zeroconf_confirm": {
+        "title": "DomusVox gefunden",
+        "description": "Home Assistant hat DomusVox unter {url} gefunden. Mach weiter und lass Home Assistant dann in DomusVox ein: Werkbank → Tablets → An die Hausautomation weitergeben → Wartet auf Verbindung. Dort wählst du, was Home Assistant darf."
       }
     },
     "error": {
       "cannot_connect": "DomusVox ist unter dieser Adresse nicht erreichbar.",
-      "invalid_code": "Der Code ist falsch, schon benutzt oder abgelaufen. Lass dir in der Werkbank einen neuen anzeigen."
+      "invalid_code": "Der Code ist falsch, schon benutzt oder abgelaufen. Lass dir in der Werkbank einen neuen anzeigen.",
+      "denied": "DomusVox hat Home Assistant abgewiesen.",
+      "expired": "Niemand hat Home Assistant innerhalb von 10 Minuten eingelassen. Versuch es noch einmal.",
+      "no_request": "Dieses DomusVox kann Home Assistant noch nicht ohne Code einlassen. Gib einen Code aus seiner Werkbank ein.",
+      "busy": "In DomusVox warten schon mehrere Geräte. Beantworte sie zuerst in der Werkbank."
     },
     "abort": {
       "already_configured": "Dieses DomusVox-Haus ist schon eingerichtet.",
       "reauth_successful": "Erneut gekoppelt."
+    },
+    "progress": {
+      "wait_for_approval": "Wartet auf DomusVox unter {url}. Öffne dort Werkbank → Tablets → An die Hausautomation weitergeben, wähl unter „Wartet auf Verbindung“, was Home Assistant darf, und lass es ein. Es geht von selbst weiter."
     }
   },
   "entity": {
@@ -165,7 +177,7 @@
       "message": "DomusVox hat die Anfrage nicht angenommen."
     },
     "auth_failed": {
-      "message": "DomusVox kennt dieses Home Assistant nicht mehr. Kopple es mit einem neuen Code erneut."
+      "message": "DomusVox kennt dieses Home Assistant nicht mehr. Kopple es erneut."
     },
     "cannot_connect": {
       "message": "DomusVox ist nicht erreichbar."

@@ -1,9 +1,10 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "title": "Pair with DomusVox",
-        "description": "In DomusVox, open the Workbench → Tablets → Share with the smart home, enter a name (for example \"Home Assistant\") and choose Show code. The code works once; Home Assistant gets its own key.",
+        "description": "Enter DomusVox's address. Leave the code empty and let Home Assistant in from DomusVox (Workbench → Tablets → Share with the smart home → Waiting to connect), or enter a code from Show code there.",
         "data": {
           "url": "Address",
           "code": "Pairing code",
@@ -11,28 +12,39 @@
         },
         "data_description": {
           "url": "DomusVox's address, for example {example_url}",
-          "code": "The code shown in the Workbench, for example ABCD-EFGH",
+          "code": "Optional: the code shown in the Workbench, for example ABCD-EFGH. Leave empty to be let in from DomusVox instead.",
           "home": "Only with several homes on the server: the id of the home to show. Leave empty otherwise."
         }
       },
       "reauth_confirm": {
         "title": "Pair with DomusVox again",
-        "description": "DomusVox at {url} no longer knows this Home Assistant, for example because the hub was removed in the Workbench. Show a new code there and enter it here.",
+        "description": "DomusVox at {url} no longer knows this Home Assistant, for example because the hub was removed in the Workbench. Leave the code empty and let Home Assistant in again from DomusVox, or enter a new code from the Workbench.",
         "data": {
           "code": "Pairing code"
         },
         "data_description": {
-          "code": "The code shown in the Workbench, for example ABCD-EFGH"
+          "code": "Optional: the code shown in the Workbench, for example ABCD-EFGH. Leave empty to be let in from DomusVox instead."
         }
+      },
+      "zeroconf_confirm": {
+        "title": "DomusVox found",
+        "description": "Home Assistant found DomusVox at {url}. Continue, then let Home Assistant in from DomusVox: Workbench → Tablets → Share with the smart home → Waiting to connect. There you choose what Home Assistant may do."
       }
     },
     "error": {
       "cannot_connect": "Cannot reach DomusVox at this address.",
-      "invalid_code": "The code is wrong, already used or expired. Show a new one in the Workbench."
+      "invalid_code": "The code is wrong, already used or expired. Show a new one in the Workbench.",
+      "denied": "DomusVox turned Home Assistant away.",
+      "expired": "Nobody let Home Assistant in within 10 minutes. Try again.",
+      "no_request": "This DomusVox cannot let Home Assistant in without a code yet. Enter a code from its Workbench.",
+      "busy": "Several devices are waiting in DomusVox already. Answer them in the Workbench first."
     },
     "abort": {
       "already_configured": "This DomusVox home is already set up.",
       "reauth_successful": "Paired again."
+    },
+    "progress": {
+      "wait_for_approval": "Waiting for DomusVox at {url}. Open its Workbench → Tablets → Share with the smart home, choose what Home Assistant may do under Waiting to connect and let it in. This goes on by itself."
     }
   },
   "entity": {
@@ -165,7 +177,7 @@
       "message": "DomusVox did not accept the request."
     },
     "auth_failed": {
-      "message": "DomusVox no longer knows this Home Assistant. Pair it again with a new code."
+      "message": "DomusVox no longer knows this Home Assistant. Pair it again."
     },
     "cannot_connect": {
       "message": "Cannot reach DomusVox."

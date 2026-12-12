@@ -16,11 +16,12 @@ Home Assistant 2025.1 or newer is needed.
 
 ## Pair
 
-1. In DomusVox, open the **Workbench → Tablets → Share with the smart home**, tick what goes out, enter a name (for example "Home Assistant") and choose **Show code**.
-2. In Home Assistant, go to **Settings → Devices & services → Add integration → DomusVox**. Enter DomusVox's address (for example `http://192.168.1.20:8080`) and the code. The code works once; Home Assistant gets its own key.
-3. Only with several homes on one DomusVox server: also enter the home's id.
+1. In Home Assistant, **Settings → Devices & services** shows **DomusVox found**. Choose **Add**, then **Submit**.
+2. In DomusVox, open the **Workbench → Tablets → Share with the smart home**. Under **Waiting to connect**, choose *Read* or *Read and act* and **Let in**. Home Assistant goes on by itself and gets its own key.
 
-If the hub is removed in the Workbench, Home Assistant asks you to **re-authenticate**: show a new code in the Workbench and enter it.
+Finding DomusVox needs mDNS: in Docker, DomusVox runs with `network_mode: host`. Otherwise add the integration by hand: enter the address and leave the code empty to be let in the same way, or enter a code from **Show code** in the Workbench (also for an older DomusVox). With several homes on one DomusVox server, also enter the home's id there.
+
+If the hub is removed in the Workbench, Home Assistant asks you to **re-authenticate**: leave the code empty and let it in again, or enter a new code.
 
 ### The hub's role
 

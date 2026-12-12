@@ -16,11 +16,12 @@ Nötig ist Home Assistant 2025.1 oder neuer.
 
 ## Koppeln
 
-1. Öffne in DomusVox die **Werkbank → Tablets → An die Hausautomation weitergeben**, wähle aus, was hinausgeht, gib einen Namen ein (zum Beispiel „Home Assistant“) und wähle **Code anzeigen**.
-2. In Home Assistant: **Einstellungen → Geräte & Dienste → Integration hinzufügen → DomusVox**. Gib die Adresse von DomusVox ein (zum Beispiel `http://192.168.1.20:8080`) und den Code. Der Code gilt einmal; Home Assistant bekommt einen eigenen Schlüssel.
-3. Nur bei mehreren Häusern auf einem DomusVox-Server: gib auch die ID des Hauses ein.
+1. In Home Assistant zeigt **Einstellungen → Geräte & Dienste** **DomusVox gefunden**. Wähle **Hinzufügen**, dann **Absenden**.
+2. Öffne in DomusVox die **Werkbank → Tablets → An die Hausautomation weitergeben**. Wähl unter **Wartet auf Verbindung** *Lesen* oder *Lesen und handeln* und dann **Einlassen**. Home Assistant macht von selbst weiter und bekommt einen eigenen Schlüssel.
 
-Wird der Hub in der Werkbank entfernt, bittet Home Assistant um eine **erneute Authentifizierung**: Lass dir in der Werkbank einen neuen Code anzeigen und gib ihn ein.
+Das Finden braucht mDNS: In Docker läuft DomusVox mit `network_mode: host`. Sonst fügst du die Integration von Hand hinzu: Adresse eingeben und den Code leer lassen, um genauso eingelassen zu werden, oder einen Code aus **Code anzeigen** in der Werkbank eingeben (auch für ein älteres DomusVox). Bei mehreren Häusern auf einem DomusVox-Server gibst du dort auch die ID des Hauses ein.
+
+Wird der Hub in der Werkbank entfernt, bittet Home Assistant um eine **erneute Authentifizierung**: Lass den Code leer und lass Home Assistant wieder ein, oder gib einen neuen Code ein.
 
 ### Die Rolle des Hubs
 
